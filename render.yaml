@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: minicrm-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

@@ -2,6 +2,7 @@ package com.gustavo.minicrm.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "contatos_tb")
@@ -11,7 +12,10 @@ public class Contato {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O tipo do contato é obrigatório")
     private String tipo;
+
+    @NotBlank(message = "O valor do contato é obrigatório")
     private String valor;
 
     @ManyToOne(fetch = FetchType.LAZY)
